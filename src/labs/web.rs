@@ -13,9 +13,7 @@ impl Feature {
         matches!(self.audience(), Audience::Everyone)
             && !matches!(
                 self,
-                Self::Screenshots
-                    | Self::ScreenRecording
-                    | Self::AnnotateReplay
+                Self::AnnotateReplay
                     | Self::AnnotatePointerScreen
                     | Self::CopyCaptureZip
                     | Self::AnnotateAgentTools
@@ -24,9 +22,7 @@ impl Feature {
                     | Self::AnnotateLastSession
                     | Self::AnnotateRepeatSend
                     | Self::AnnotateArrowSuggestions
-                    | Self::ScreenshotAutoClose
                     | Self::ScreenshotCopyCloses
-                    | Self::UnifiedCapture
             )
     }
 
@@ -133,8 +129,6 @@ mod tests {
             Feature::VoiceRemote,
             Feature::MeetingRadar,
             Feature::Translate,
-            Feature::Screenshots,
-            Feature::ScreenRecording,
             Feature::AnnotateReplay,
             Feature::AnnotatePointerScreen,
             Feature::CopyCaptureZip,
@@ -144,9 +138,7 @@ mod tests {
             Feature::AnnotateLastSession,
             Feature::AnnotateRepeatSend,
             Feature::AnnotateArrowSuggestions,
-            Feature::ScreenshotAutoClose,
             Feature::ScreenshotCopyCloses,
-            Feature::UnifiedCapture,
         ] {
             assert!(!feature.on_the_web(), "{}", feature.name());
         }

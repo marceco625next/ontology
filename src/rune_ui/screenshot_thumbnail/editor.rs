@@ -327,7 +327,7 @@ impl Editor {
             self.v11_override.unwrap_or(true)
         }
         #[cfg(not(test))]
-        crate::labs::screenshots()
+        cfg!(target_os = "macos")
     }
 
     /// `shot` open on a display `screen` points large, as a still.
@@ -408,7 +408,7 @@ impl Editor {
             clip.player = Some(player);
             clip.live = true;
             #[cfg(target_os = "macos")]
-            if crate::labs::screenshots() && crate::app_settings::screen_recording_on() {
+            if crate::app_settings::screen_recording_on() {
                 self.start_recording_editor();
             }
         }
